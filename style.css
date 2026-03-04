@@ -1,0 +1,441 @@
+/* ═══════════════════════════════════════════════
+   ROBOT DODGE GAME — style.css
+   Uses a dark cyberpunk aesthetic inspired by uiverse.io
+   ═══════════════════════════════════════════════ */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap');
+
+/* ── CSS Variables (design tokens) ── */
+:root {
+  --bg: #0a0a1a;
+  /* dark navy background */
+  --panel: #0f0f2a;
+  /* dashboard panel color */
+  --card: #161636;
+  /* card background */
+  --border: #2a2a5a;
+  /* subtle border */
+  --cyan: #00f5ff;
+  /* neon cyan accent */
+  --purple: #7b2fff;
+  /* neon purple */
+  --green: #00ff88;
+  /* neon green */
+  --red: #ff4466;
+  /* neon red */
+  --yellow: #ffcc00;
+  /* score yellow */
+  --text: #ccd6f6;
+  /* light text */
+  --dim: #8892b0;
+  /* dimmed text */
+  --glow-cyan: 0 0 10px #00f5ff, 0 0 30px #00f5ff44;
+  --glow-pur: 0 0 10px #7b2fff, 0 0 30px #7b2fff44;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT — side-by-side: dashboard | arena
+   ═══════════════════════════════════════════════ */
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ─── LEFT DASHBOARD ─── */
+.dashboard {
+  width: 280px;
+  min-width: 260px;
+  background: var(--panel);
+  border-right: 2px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  box-shadow: 4px 0 20px #00000088;
+}
+
+/* Dashboard title */
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--dim);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: -8px;
+}
+
+/* ─── CARDS ─── */
+/* Each section inside the dashboard is a "card" */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.3s;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+}
+
+.card-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+/* ─── SCORE CARD ─── */
+/* The big score number */
+.score-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--yellow);
+  text-shadow: 0 0 20px #ffcc0088;
+  text-align: center;
+  transition: transform 0.15s;
+}
+
+/* Tiny pulse animation when score changes */
+.score-value.bump {
+  transform: scale(1.3);
+}
+
+.score-sub {
+  font-size: 0.75rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ─── MODE BADGE ─── */
+.mode-badge {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  padding: 6px;
+  border-radius: 6px;
+  background: #00f5ff22;
+  color: var(--cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 1px;
+}
+
+/* When in keyboard mode, badge turns purple */
+.mode-badge.kb {
+  background: #7b2fff22;
+  color: var(--purple);
+  text-shadow: var(--glow-pur);
+}
+
+/* ─── BUTTONS ─── */
+/* Generic button base — inspired by uiverse.io neon style */
+.btn {
+  position: relative;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.3s;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Toggle button: cyan glow */
+.btn-toggle {
+  background: linear-gradient(135deg, #00f5ff33, #7b2fff33);
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  box-shadow: var(--glow-cyan);
+  width: 100%;
+}
+
+.btn-toggle:hover {
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* Start button: green glow */
+.btn-start {
+  flex: 1;
+  background: linear-gradient(135deg, #00ff8833, #00f5ff22);
+  color: var(--green);
+  border: 1px solid var(--green);
+  box-shadow: 0 0 8px #00ff8844;
+}
+
+.btn-start:hover {
+  box-shadow: 0 0 20px var(--green);
+}
+
+/* Stop button: red glow */
+.btn-stop {
+  flex: 1;
+  background: linear-gradient(135deg, #ff446633, #ff000022);
+  color: var(--red);
+  border: 1px solid var(--red);
+  box-shadow: 0 0 8px #ff446644;
+}
+
+.btn-stop:hover {
+  box-shadow: 0 0 20px var(--red);
+}
+
+/* ─── KEYBOARD ARROWS DISPLAY ─── */
+.hint {
+  font-size: 0.85rem;
+  color: var(--dim);
+  line-height: 1.5;
+}
+
+.arrows-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.arr-row {
+  display: flex;
+  gap: 6px;
+}
+
+/* Each arrow key icon */
+.arr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #1a1a40;
+  border: 1px solid var(--purple);
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--purple);
+  box-shadow: var(--glow-pur);
+}
+
+/* ─── TIPS LIST ─── */
+.tips {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+.tips li {
+  line-height: 1.4;
+}
+
+/* Small dot preview in tips */
+.dot-hint {
+  color: var(--red);
+  font-size: 0.7rem;
+}
+
+/* ─── CREDITS CARD ─── */
+.credits {
+  border-color: #7b2fff55;
+  margin-top: auto;
+  /* push to bottom of the flex column */
+}
+
+.credit-line {
+  font-size: 0.8rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+.credit-line strong {
+  color: var(--cyan);
+}
+
+.credit-line em {
+  color: var(--purple);
+  font-style: normal;
+}
+
+/* ─── UTILITY ─── */
+/* hide a card completely */
+.hidden {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   GAME ARENA — the play area
+   ═══════════════════════════════════════════════ */
+.arena {
+  flex: 1;
+  position: relative;
+  /* children use absolute positioning */
+  background: radial-gradient(ellipse at center, #0d0d2b 0%, #06060f 100%);
+  overflow: hidden;
+  /* robot and dots can't leave this box */
+  border-left: 2px solid var(--border);
+}
+
+/* Subtle grid lines on the arena floor */
+.arena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.25;
+}
+
+/* ─── ROBOT IMAGE ─── */
+.robot {
+  position: absolute;
+  /* positioned freely inside the arena */
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  /* keeps PNG transparent */
+  /* No CSS transition — requestAnimationFrame handles smooth movement natively */
+  filter: drop-shadow(0 0 12px #00f5ff99);
+  /* neon glow */
+  z-index: 10;
+  image-rendering: pixelated;
+  /* crisp for pixel-art style image */
+}
+
+/* ─── OBSTACLE DOTS ─── */
+/* Each dot is a div added by JS */
+.dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  /* makes divs into circles */
+  background: radial-gradient(circle, #ff4466, #ff000088);
+  box-shadow: 0 0 8px #ff4466, 0 0 20px #ff000066;
+  z-index: 5;
+  animation: pulseDot 1.2s infinite alternate ease-in-out;
+}
+
+/* Dot pulse animation — makes them breathe */
+@keyframes pulseDot {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
+/* ─── GAME OVER OVERLAY ─── */
+/* Shown when the robot touches a dot */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #00000099;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  gap: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.overlay.hidden {
+  display: none !important;
+}
+
+.over-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  color: var(--red);
+  text-shadow: 0 0 30px var(--red);
+  animation: flicker 0.15s infinite alternate;
+}
+
+.over-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: var(--glow-cyan);
+  transition: transform 0.15s;
+}
+
+.btn-restart:hover {
+  transform: scale(1.05);
+}
+
+/* Flicker effect for game over text */
+@keyframes flicker {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.7;
+  }
+}

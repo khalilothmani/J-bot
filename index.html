@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🤖 J-BOT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN LAYOUT: sidebar dashboard + game arena
+  ═══════════════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- ─── LEFT DASHBOARD PANEL ─── -->
+    <div class="dashboard">
+
+      <!-- Title -->
+      <h1 class="title">🤖 J-bot</h1>
+      <p class="subtitle">Control your robot!</p>
+
+      <!-- ── SCORE (only visible in KEYBOARD mode) ── -->
+      <div class="card" id="score-card">
+        <span class="card-label">⭐ SCORE</span>
+        <span class="score-value" id="score-display">0</span>
+        <span class="score-sub">+1 per second alive</span>
+      </div>
+
+      <!-- ── MODE TOGGLE BUTTON ── -->
+      <div class="card">
+        <span class="card-label">🎮 MODE</span>
+        <span class="mode-badge" id="mode-badge">🔄 AUTO</span>
+        <!-- Clicking this button switches between Auto and Keyboard mode -->
+        <button class="btn btn-toggle" id="btn-toggle">
+          Switch to ⌨️ Keyboard
+        </button>
+      </div>
+
+      <!-- ── AUTO MOVEMENT CONTROLS ── -->
+      <div class="card" id="auto-controls">
+        <span class="card-label">⚙️ AUTO MOVEMENT</span>
+        <p class="hint">Robot bounces left ↔ right automatically</p>
+        <div class="btn-row">
+          <!-- Starts the automatic back-and-forth movement -->
+          <button class="btn btn-start" id="btn-start">▶ Start</button>
+          <!-- Stops the automatic movement -->
+          <button class="btn btn-stop" id="btn-stop">⏹ Stop</button>
+        </div>
+      </div>
+
+      <!-- ── KEYBOARD CONTROLS HINT ── -->
+      <div class="card hidden" id="kb-controls">
+        <span class="card-label">⌨️ KEYBOARD MODE</span>
+        <p class="hint">Use arrow keys to move<br>Dodge the dots!</p>
+        <div class="arrows-display">
+          <div class="arr-row"><span class="arr">↑</span></div>
+          <div class="arr-row">
+            <span class="arr">←</span>
+            <span class="arr">↓</span>
+            <span class="arr">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HOW TO PLAY ── -->
+      <div class="card" id="howto">
+        <span class="card-label">ℹ️ HOW TO PLAY</span>
+        <ul class="tips">
+          <li>🔄 AUTO: robot moves automatically</li>
+          <li>⌨️ KEYBOARD: you control it</li>
+          <li>Dodge the <span class="dot-hint">●</span> dots</li>
+          <li>Stay alive = more score!</li>
+        </ul>
+      </div>
+
+      <!-- ── CREDITS NOTE ── -->
+      <div class="card credits">
+        <span class="card-label">🎓 PROJECT INFO</span>
+        <p class="credit-line">👨‍💻 <strong>Mohamed Khalil Othmani</strong></p>
+        <p class="credit-line">👩‍🏫 Prof. <em>Fatma Ben Abdallah</em></p>
+      </div>
+
+    </div><!-- end .dashboard -->
+
+    <!-- ─── GAME ARENA ─── -->
+    <div class="arena" id="arena">
+
+      <!-- The robot image (transparent PNG) -->
+      <img src="robot.png" alt="Robot" id="myRobot" class="robot" />
+
+      <!-- Dots are created dynamically by JavaScript -->
+
+    </div><!-- end .arena -->
+
+  </div><!-- end .layout -->
+
+  <!-- Load the game logic -->
+  <script src="script.js"></script>
+</body>
+
+</html>
