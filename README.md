@@ -6,6 +6,10 @@
 
 ---
 
+## To TRY :
+https://khalilothmani.github.io/J-bot/
+
+
 ## 📋 Project Overview
 
 J-bot is a browser-based JavaScript game built with pure **HTML**, **CSS**, and **JavaScript** (no frameworks).  
